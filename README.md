@@ -1,5 +1,9 @@
 # Twiggy Genie 🧞
 
+**Live demo:** https://twiggy-genie-production-4770e035.up.railway.app/ ·
+**MCP endpoint:** https://twiggy-genie-production-4770e035.up.railway.app/mcp ·
+**Test login:** `demo@twiggy.app` / `demo1234`
+
 Order food from any AI assistant, over MCP — plus Genie, Twiggy's own web agent
 that uses the same tools. One deployable Node service serves all three pieces:
 
@@ -48,7 +52,7 @@ URL `http://localhost:3000/mcp`, add the Authorization header above.
 
 ```json
 { "mcpServers": { "twiggy": {
-  "url": "https://YOUR-DEPLOYMENT/mcp",
+  "url": "https://twiggy-genie-production-4770e035.up.railway.app/mcp",
   "headers": { "Authorization": "Bearer twg_..." } } } }
 ```
 
