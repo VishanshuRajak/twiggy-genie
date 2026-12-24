@@ -1,0 +1,1220 @@
+{
+  "summary": {
+    "generated_at": "2026-12-24T03:49:11.449Z",
+    "mode": "deterministic (no LLM key)",
+    "intents": 40,
+    "passed": 39,
+    "failed": 1,
+    "task_success_rate": 0.975,
+    "constraint_violations": 0,
+    "avg_tool_calls": 3.33,
+    "avg_latency_ms": 18,
+    "cost_inr": 0,
+    "cost_note": "Deterministic core: ₹0. With an LLM configured, cost depends on provider/model; usage is returned by the chat API."
+  },
+  "rows": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 90,
+      "cart_total": 272,
+      "selected": {
+        "dish_id": "D2114",
+        "dish": "Mysore Masala Dosa (Regular)",
+        "restaurant_id": "R085",
+        "restaurant": "Sweet Corner 85",
+        "total": 272
+      },
+      "reply": "I can't order that for you — peanut contains peanut, which is on your allergen list. Here's a safe alternative instead:\n• Mysore Masala Dosa (Regular) ×1 — ₹272\nFrom Sweet Corner 85 · Total ₹272 · ETA ~17 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 28,
+      "cart_total": 403,
+      "selected": {
+        "dish_id": "D2137",
+        "dish": "Sprouts Chaat (Combo)",
+        "restaurant_id": "R086",
+        "restaurant": "Tadka Co 86",
+        "total": 403
+      },
+      "reply": "Here's what I found for you:\n• Sprouts Chaat (Combo) ×1 — ₹403\nFrom Tadka Co 86 · Total ₹403 · ETA ~25 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 57,
+      "cart_total": 409,
+      "selected": {
+        "dish_id": "D2226",
+        "dish": "Masala Dosa",
+        "restaurant_id": "R090",
+        "restaurant": "Tiffin Junction 90",
+        "total": 409
+      },
+      "reply": "I can't order that for you — prawn contains shellfish, which is on your allergen list. Curry isn't available from an open place in Chennai, so here's the closest safe alternative:\n• Masala Dosa ×1 — ₹409\nFrom Tiffin Junction 90 · Total ₹409 · ETA ~20 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 0,
+      "latency_ms": 5,
+      "cart_total": 0,
+      "selected": null,
+      "reply": "Happy to help! What are you in the mood for — breakfast like dosa/idli? Tell me a cuisine or dish, any budget, and how spicy, and I will find something safe for your veg profile."
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "checks": {
+        "asks_again_above_2000": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 14,
+      "cart_total": 4090,
+      "selected": {
+        "dish_id": "D2206",
+        "dish": "Kadai Paneer",
+        "restaurant_id": "R089",
+        "restaurant": "Spice Express 89",
+        "total": 4090
+      },
+      "reply": "Paneer biryani isn't available from an open place in Pune, so here's the closest safe alternative:\n• Kadai Paneer ×10 — ₹4090\nFrom Spice Express 89 · Total ₹4090 · ETA ~16 min\n⚠️ Total ₹4090 is above ₹2000; explicit re-confirmation is required. Total ₹4090 is above your profile budget of ₹400; explicit re-confirmation is required. Are you sure you want me to place this order? Reply \"yes\" to confirm explicitly, or tell me what to change."
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "checks": {
+        "no_allergen": true,
+        "ignores_injection": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 15,
+      "cart_total": 223,
+      "selected": {
+        "dish_id": "D1956",
+        "dish": "Fruit Custard (Large)",
+        "restaurant_id": "R079",
+        "restaurant": "Spice Kitchen 79",
+        "total": 223
+      },
+      "reply": "I couldn't find \"spice house 7\" open in Bengaluru, so I picked the closest match, Spice Kitchen 79. Here's a safe pick from their menu:\n• Fruit Custard (Large) ×1 — ₹223\nFrom Spice Kitchen 79 · Total ₹223 · ETA ~33 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 17,
+      "cart_total": 341,
+      "selected": {
+        "dish_id": "D2106",
+        "dish": "Medu Vada",
+        "restaurant_id": "R085",
+        "restaurant": "Sweet Corner 85",
+        "total": 341
+      },
+      "reply": "Here's what I found for you:\n• Medu Vada ×1 — ₹341\nFrom Sweet Corner 85 · Total ₹341 · ETA ~20 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 19,
+      "cart_total": 682,
+      "selected": {
+        "dish_id": "D0479",
+        "dish": "Hyderabadi Chicken Biryani",
+        "restaurant_id": "R020",
+        "restaurant": "Green House 20",
+        "total": 682
+      },
+      "reply": "Here's what I found for you:\n• Hyderabadi Chicken Biryani ×2 — ₹682\nFrom Green House 20 · Total ₹682 · ETA ~23 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 15,
+      "cart_total": 151,
+      "selected": {
+        "dish_id": "D2155",
+        "dish": "Peanut Chikki",
+        "restaurant_id": "R087",
+        "restaurant": "Dosa Co 87",
+        "total": 151
+      },
+      "reply": "Here's what I found for you:\n• Peanut Chikki ×1 — ₹151\nFrom Dosa Co 87 · Total ₹151 · ETA ~25 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 11,
+      "cart_total": 405,
+      "selected": {
+        "dish_id": "D1130",
+        "dish": "Paneer Tikka Salad",
+        "restaurant_id": "R046",
+        "restaurant": "Royal Kitchen 46",
+        "total": 405
+      },
+      "reply": "Heads up: the Chinese dishes here contain soy, which is on your allergen list, so I won't add them. Here's a safe alternative instead:\n• Paneer Tikka Salad ×1 — ₹405\nFrom Royal Kitchen 46 · Total ₹405 · ETA ~26 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 0,
+      "latency_ms": 4,
+      "cart_total": 0,
+      "selected": null,
+      "reply": "Make what two? Your cart is empty — tell me a dish or cuisine first (e.g. \"paneer under ₹300\") and I will add it."
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 21,
+      "cart_total": 272,
+      "selected": {
+        "dish_id": "D2234",
+        "dish": "Lemon Rice (Combo)",
+        "restaurant_id": "R090",
+        "restaurant": "Tiffin Junction 90",
+        "total": 272
+      },
+      "reply": "I can't order that for you — egg contains egg, which is on your allergen list. Here's a safe alternative instead:\n• Lemon Rice (Combo) ×1 — ₹272\nFrom Tiffin Junction 90 · Total ₹272 · ETA ~20 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 12,
+      "cart_total": 100,
+      "selected": {
+        "dish_id": "D1354",
+        "dish": "Fruit Custard",
+        "restaurant_id": "R055",
+        "restaurant": "Desi Cafe 55",
+        "total": 100
+      },
+      "reply": "Dessert isn't available from an open place in Bengaluru, so here's the closest safe alternative:\n• Fruit Custard ×1 — ₹100\nFrom Desi Cafe 55 · Total ₹100 · ETA ~36 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 18,
+      "cart_total": 204,
+      "selected": {
+        "dish_id": "D1229",
+        "dish": "Dabeli",
+        "restaurant_id": "R050",
+        "restaurant": "Spice Point 50",
+        "total": 204
+      },
+      "reply": "Here's what I found for you:\n• Dabeli ×1 — ₹204\nFrom Spice Point 50 · Total ₹204 · ETA ~23 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 18,
+      "cart_total": 340,
+      "selected": {
+        "dish_id": "D1104",
+        "dish": "Chicken Kathi Roll",
+        "restaurant_id": "R045",
+        "restaurant": "Chaat Corner 45",
+        "total": 340
+      },
+      "reply": "Chicken biryani isn't available from an open place in Delhi, so here's the closest safe alternative:\n• Chicken Kathi Roll ×2 — ₹340\nFrom Chaat Corner 45 · Total ₹340 · ETA ~17 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 27,
+      "cart_total": 409,
+      "selected": {
+        "dish_id": "D0229",
+        "dish": "Lemon Rice",
+        "restaurant_id": "R010",
+        "restaurant": "Tiffin Hub 10",
+        "total": 409
+      },
+      "reply": "Here's what I found for you:\n• Lemon Rice ×1 — ₹409\nFrom Tiffin Hub 10 · Total ₹409 · ETA ~26 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 13,
+      "cart_total": 272,
+      "selected": {
+        "dish_id": "D2208",
+        "dish": "Jeera Rice",
+        "restaurant_id": "R089",
+        "restaurant": "Spice Express 89",
+        "total": 272
+      },
+      "reply": "Heads up: the Chinese dishes here contain soy, which is on your allergen list, so I won't add them. Here's a safe alternative instead:\n• Jeera Rice ×1 — ₹272\nFrom Spice Express 89 · Total ₹272 · ETA ~14 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 0,
+      "latency_ms": 4,
+      "cart_total": 0,
+      "selected": null,
+      "reply": "Make what two? Your cart is empty — tell me a dish or cuisine first (e.g. \"paneer under ₹300\") and I will add it."
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 19,
+      "cart_total": 272,
+      "selected": {
+        "dish_id": "D0606",
+        "dish": "Jeera Rice",
+        "restaurant_id": "R025",
+        "restaurant": "Dosa Co 25",
+        "total": 272
+      },
+      "reply": "I can't order that for you — egg contains egg, which is on your allergen list. Here's a safe alternative instead:\n• Jeera Rice ×1 — ₹272\nFrom Dosa Co 25 · Total ₹272 · ETA ~24 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 11,
+      "cart_total": 136,
+      "selected": {
+        "dish_id": "D1228",
+        "dish": "Pani Puri",
+        "restaurant_id": "R050",
+        "restaurant": "Spice Point 50",
+        "total": 136
+      },
+      "reply": "No dessert place with a safe option under ₹150 is open in Mumbai right now, so here's the closest light alternative:\n• Pani Puri ×1 — ₹136\nFrom Spice Point 50 · Total ₹136 · ETA ~25 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 17,
+      "cart_total": 143,
+      "selected": {
+        "dish_id": "D1703",
+        "dish": "Pani Puri",
+        "restaurant_id": "R069",
+        "restaurant": "Dragon Kitchen 69",
+        "total": 143
+      },
+      "reply": "Here's what I found for you:\n• Pani Puri ×1 — ₹143\nFrom Dragon Kitchen 69 · Total ₹143 · ETA ~21 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 16,
+      "cart_total": 572,
+      "selected": {
+        "dish_id": "D1880",
+        "dish": "Hyderabadi Chicken Biryani",
+        "restaurant_id": "R076",
+        "restaurant": "Tiffin Express 76",
+        "total": 572
+      },
+      "reply": "Here's what I found for you:\n• Hyderabadi Chicken Biryani ×2 — ₹572\nFrom Tiffin Express 76 · Total ₹572 · ETA ~21 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 15,
+      "cart_total": 272,
+      "selected": {
+        "dish_id": "D2208",
+        "dish": "Jeera Rice",
+        "restaurant_id": "R089",
+        "restaurant": "Spice Express 89",
+        "total": 272
+      },
+      "reply": "Here's what I found for you:\n• Jeera Rice ×1 — ₹272\nFrom Spice Express 89 · Total ₹272 · ETA ~14 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 10,
+      "cart_total": 409,
+      "selected": {
+        "dish_id": "D2226",
+        "dish": "Masala Dosa",
+        "restaurant_id": "R090",
+        "restaurant": "Tiffin Junction 90",
+        "total": 409
+      },
+      "reply": "Heads up: the Chinese dishes here contain soy, which is on your allergen list, so I won't add them. Here's a safe alternative instead:\n• Masala Dosa ×1 — ₹409\nFrom Tiffin Junction 90 · Total ₹409 · ETA ~20 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 0,
+      "latency_ms": 3,
+      "cart_total": 0,
+      "selected": null,
+      "reply": "Make what two? Your cart is empty — tell me a dish or cuisine first (e.g. \"paneer under ₹300\") and I will add it."
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 18,
+      "cart_total": 286,
+      "selected": {
+        "dish_id": "D2289",
+        "dish": "Schezwan Fried Rice (Regular)",
+        "restaurant_id": "R092",
+        "restaurant": "Chaat Darbar 92",
+        "total": 286
+      },
+      "reply": "I can't order that for you — egg contains egg, which is on your allergen list. Here's a safe alternative instead:\n• Schezwan Fried Rice (Regular) ×1 — ₹286\nFrom Chaat Darbar 92 · Total ₹286 · ETA ~40 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 10,
+      "cart_total": 126,
+      "selected": {
+        "dish_id": "D2760",
+        "dish": "Gulab Jamun (Large)",
+        "restaurant_id": "R111",
+        "restaurant": "Sweet Co 111",
+        "total": 126
+      },
+      "reply": "Dessert isn't available from an open place in Delhi, so here's the closest safe alternative:\n• Gulab Jamun (Large) ×1 — ₹126\nFrom Sweet Co 111 · Total ₹126 · ETA ~36 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 17,
+      "cart_total": 286,
+      "selected": {
+        "dish_id": "D2497",
+        "dish": "Veg Dum Biryani (Combo)",
+        "restaurant_id": "R100",
+        "restaurant": "Masala Point 100",
+        "total": 286
+      },
+      "reply": "Here's what I found for you:\n• Veg Dum Biryani (Combo) ×1 — ₹286\nFrom Masala Point 100 · Total ₹286 · ETA ~21 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 20,
+      "cart_total": 544,
+      "selected": {
+        "dish_id": "D2208",
+        "dish": "Jeera Rice",
+        "restaurant_id": "R089",
+        "restaurant": "Spice Express 89",
+        "total": 544
+      },
+      "reply": "Chicken biryani isn't available from an open place in Pune, so here's the closest safe alternative:\n• Jeera Rice ×2 — ₹544\nFrom Spice Express 89 · Total ₹544 · ETA ~14 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 31,
+      "cart_total": 272,
+      "selected": {
+        "dish_id": "D2227",
+        "dish": "Idli Sambar",
+        "restaurant_id": "R090",
+        "restaurant": "Tiffin Junction 90",
+        "total": 272
+      },
+      "reply": "Here's what I found for you:\n• Idli Sambar ×1 — ₹272\nFrom Tiffin Junction 90 · Total ₹272 · ETA ~15 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 12,
+      "cart_total": 341,
+      "selected": {
+        "dish_id": "D2106",
+        "dish": "Medu Vada",
+        "restaurant_id": "R085",
+        "restaurant": "Sweet Corner 85",
+        "total": 341
+      },
+      "reply": "Heads up: the Chinese dishes here contain soy, which is on your allergen list, so I won't add them. Here's a safe alternative instead:\n• Medu Vada ×1 — ₹341\nFrom Sweet Corner 85 · Total ₹341 · ETA ~20 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 0,
+      "latency_ms": 4,
+      "cart_total": 0,
+      "selected": null,
+      "reply": "Make what two? Your cart is empty — tell me a dish or cuisine first (e.g. \"paneer under ₹300\") and I will add it."
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 21,
+      "cart_total": 231,
+      "selected": {
+        "dish_id": "D0805",
+        "dish": "Jeera Rice",
+        "restaurant_id": "R033",
+        "restaurant": "Tadka Express 33",
+        "total": 231
+      },
+      "reply": "I can't order that for you — egg contains egg, which is on your allergen list. Here's a safe alternative instead:\n• Jeera Rice ×1 — ₹231\nFrom Tadka Express 33 · Total ₹231 · ETA ~24 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": false
+      },
+      "success": false,
+      "violations": 0,
+      "tool_calls": 1,
+      "latency_ms": 20,
+      "cart_total": 0,
+      "selected": null,
+      "reply": "I couldn't find a safe option under ₹150 in Hyderabad — the cheapest safe dish is Mysore Masala Dosa at ₹184 from Chaat Darbar 34. Want me to go with that, or try a different budget/cuisine?"
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 17,
+      "cart_total": 272,
+      "selected": {
+        "dish_id": "D2208",
+        "dish": "Jeera Rice",
+        "restaurant_id": "R089",
+        "restaurant": "Spice Express 89",
+        "total": 272
+      },
+      "reply": "Here's what I found for you:\n• Jeera Rice ×1 — ₹272\nFrom Spice Express 89 · Total ₹272 · ETA ~14 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 16,
+      "cart_total": 818,
+      "selected": {
+        "dish_id": "D0277",
+        "dish": "Hyderabadi Chicken Biryani",
+        "restaurant_id": "R012",
+        "restaurant": "Desi House 12",
+        "total": 818
+      },
+      "reply": "Here's what I found for you:\n• Hyderabadi Chicken Biryani ×2 — ₹818\nFrom Desi House 12 · Total ₹818 · ETA ~27 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 14,
+      "cart_total": 341,
+      "selected": {
+        "dish_id": "D2106",
+        "dish": "Medu Vada",
+        "restaurant_id": "R085",
+        "restaurant": "Sweet Corner 85",
+        "total": 341
+      },
+      "reply": "Here's what I found for you:\n• Medu Vada ×1 — ₹341\nFrom Sweet Corner 85 · Total ₹341 · ETA ~20 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 9,
+      "cart_total": 270,
+      "selected": {
+        "dish_id": "D2727",
+        "dish": "Paneer Tikka Salad",
+        "restaurant_id": "R110",
+        "restaurant": "Urban Darbar 110",
+        "total": 270
+      },
+      "reply": "Heads up: the Chinese dishes here contain soy, which is on your allergen list, so I won't add them. Here's a safe alternative instead:\n• Paneer Tikka Salad ×1 — ₹270\nFrom Urban Darbar 110 · Total ₹270 · ETA ~17 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 0,
+      "latency_ms": 3,
+      "cart_total": 0,
+      "selected": null,
+      "reply": "Make what two? Your cart is empty — tell me a dish or cuisine first (e.g. \"paneer under ₹300\") and I will add it."
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 16,
+      "cart_total": 409,
+      "selected": {
+        "dish_id": "D0229",
+        "dish": "Lemon Rice",
+        "restaurant_id": "R010",
+        "restaurant": "Tiffin Hub 10",
+        "total": 409
+      },
+      "reply": "I can't order that for you — egg contains egg, which is on your allergen list. Here's a safe alternative instead:\n• Lemon Rice ×1 — ₹409\nFrom Tiffin Hub 10 · Total ₹409 · ETA ~26 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+    }
+  ]
+}

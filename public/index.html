@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie — order food from any AI assistant</title>
+<style>
+:root{--bg:#fff7ed;--card:#fff;--ink:#1c1917;--mut:#78716c;--acc:#ea580c;--acc2:#f97316;--line:#fed7aa;--ok:#16a34a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(90deg,#7c2d12,#ea580c);color:#fff}
+header h1{margin:0;font-size:22px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{display:grid;grid-template-columns:1fr 340px;gap:16px;max-width:1180px;margin:16px auto;padding:0 16px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 10px #0001}
+#chat{height:52vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.msg{max-width:85%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;line-height:1.45;font-size:15px}
+.me{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.genie{align-self:flex-start;background:#fff7ed;border:1px solid var(--line);border-bottom-left-radius:4px}
+.tool{align-self:flex-start;font:12px ui-monospace,monospace;color:var(--mut);background:#fafaf9;border:1px dashed var(--line);border-radius:8px;padding:5px 9px}
+.tool b{color:var(--acc)}
+.row{display:flex;gap:8px;margin-top:12px}input,select{padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+#msg{flex:1}button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}button:hover{background:var(--acc2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{background:#ffedd5;border:1px solid var(--line);color:#9a3412;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}
+h3{margin:0 0 10px}.mut{color:var(--mut);font-size:13px}.item{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f5f5f4}
+.total{font-size:19px;font-weight:800;display:flex;justify-content:space-between;margin-top:10px}
+.badge{display:inline-block;background:#dcfce7;color:#166534;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700}
+.warn{background:#fef3c7;border:1px solid #fcd34d;border-radius:10px;padding:8px;font-size:13px;margin-top:8px}
+label{font-size:13px;color:var(--mut);display:block;margin:8px 0 3px}form input,form select{width:100%}
+.stages{display:flex;gap:4px;margin:10px 0}.st{flex:1;height:6px;border-radius:3px;background:#e7e5e4}.st.on{background:var(--ok)}
+</style></head><body>
+<header><div><h1>🧞 Twiggy Genie</h1><p>Order food in plain words — here, or from Claude / ChatGPT / Cursor over MCP.</p></div>
+<div id="who" class="mut" style="color:#ffedd5"></div></header>
+<main>
+<section class="card">
+  <div class="chips" id="chips"></div>
+  <div id="chat"></div>
+  <div class="row">
+    <button class="ghost" id="mic" title="Voice ordering">🎤</button>
+    <input id="msg" placeholder='Try: "something spicy under ₹300, no peanuts"' autocomplete="off">
+    <button id="send">Send</button>
+  </div>
+  <p class="mut">Genie always previews your cart and waits for your “yes”. Allergen &amp; diet guardrails run in code, not just in the prompt.</p>
+</section>
+<aside>
+  <div class="card"><h3>🛒 Live cart</h3><div id="cart"><p class="mut">Cart is empty.</p></div></div>
+  <div class="card" style="margin-top:16px"><h3>📦 Order tracking</h3><div id="order"><p class="mut">No order yet.</p></div></div>
+  <div class="card" style="margin-top:16px"><h3>👤 Profile</h3>
+    <form id="loginForm">
+      <label>Email</label><input id="email" value="demo@twiggy.app">
+      <label>Password</label><input id="password" type="password" value="demo1234">
+      <div class="row"><button type="submit">Log in</button><button type="button" class="ghost" id="signup">Sign up</button></div>
+      <p class="mut">Demo login works in incognito: demo@twiggy.app / demo1234 (veg, peanut allergy, Bengaluru, ₹500 budget).</p>
+    </form>
+    <form id="profileForm" style="display:none">
+      <label>City</label><select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select>
+      <label>Diet</label><select id="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option></select>
+      <label>Allergens (comma separated)</label><input id="allergens" placeholder="peanut, dairy">
+      <label>Default budget ₹</label><input id="budget" type="number" min="0">
+      <label>Address</label><input id="address">
+      <div class="row"><button type="submit">Save profile</button><button type="button" class="ghost" id="logout">Log out</button></div>
+    </form>
+  </div>
+</aside></main>
+<script>
+const $=s=>document.querySelector(s);let token=localStorage.getItem('twg_token')||'';
+const api=(p,o={})=>fetch(p,{...o,headers:{'content-type':'application/json',authorization:'Bearer '+token,...(o.headers||{})}});
+function bubble(text,cls='genie'){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('#chat').append(d);$('#chat').scrollTop=1e9;return d}
+function toolBubble(tc){const d=document.createElement('div');d.className='tool';d.innerHTML='🔧 <b>'+tc.tool+'</b> — ';d.append(document.createTextNode(tc.summary||''));$('#chat').append(d);$('#chat').scrollTop=1e9}
+function renderCart(c){const el=$('#cart');if(!c||!c.items.length){el.innerHTML='<p class="mut">Cart is empty.</p>';return}
+ el.innerHTML='<p class="mut">From <b></b> · ETA ~'+c.eta_minutes+' min</p>'+c.items.map(i=>'<div class="item"><span>'+i.name.replace(/</g,'&lt;')+' ×'+i.quantity+'</span><span>₹'+i.line_total+'</span></div>').join('')
+ +'<div class="total"><span>Total</span><span>₹'+c.total+'</span></div>'+(c.warnings||[]).map(w=>'<div class="warn">⚠️ '+w+'</div>').join('');
+ el.querySelector('b').textContent=c.restaurant_name}
+async function refresh(){if(!token)return;const r=await api('/api/cart');if(r.ok)renderCart(await r.json());
+ const o=await api('/api/orders');if(o.ok){const {orders}=await o.json();if(orders.length)renderOrder(orders[0])}}
+function renderOrder(o){const stages=['PLACED','ACCEPTED','PREPARING','OUT_FOR_DELIVERY','DELIVERED'];const idx=stages.indexOf(o.status);
+ $('#order').innerHTML='<p><span class="badge">'+o.status+'</span> <span class="mut">'+o.order_id+'</span></p><p class="mut"></p><div class="stages">'+stages.map((s,i)=>'<div class="st'+(i<=idx?' on':'')+'"></div>').join('')+'</div><p class="mut">Total ₹'+o.total+(o.status==='DELIVERED'||o.status==='CANCELLED'?'':' · ETA ~'+o.eta_minutes+' min')+'</p>'+(o.can_cancel?'<button class="ghost" id="cancelBtn">Cancel order</button>':'');
+ $('#order p.mut').textContent=o.restaurant_name+' → '+o.address;
+ const b=$('#cancelBtn');if(b)b.onclick=async()=>{await api('/api/orders/'+o.order_id+'/cancel',{method:'POST'});refresh()}}
+async function send(text){text=(text??$('#msg').value).trim();if(!text)return;$('#msg').value='';bubble(text,'me');
+ if(!token){bubble('Log in first (demo login is prefilled) so I know your diet and allergens.');return}
+ const out=bubble('…');
+ try{const res=await api('/api/chat',{method:'POST',headers:{accept:'text/event-stream'},body:JSON.stringify({message:text})});
+  const reader=res.body.getReader(),dec=new TextDecoder();let buf='',reply='';
+  while(true){const{done,value}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});
+   let i;while((i=buf.indexOf('\n\n'))>=0){const chunk=buf.slice(0,i);buf=buf.slice(i+2);
+    const ev=chunk.match(/event: (\w+)/)?.[1],data=JSON.parse(chunk.match(/data: (.*)/s)[1]);
+    if(ev==='tool')toolBubble(data);if(ev==='token'){reply+=data.text;out.textContent=reply;$('#chat').scrollTop=1e9}
+    if(ev==='cart')renderCart(data);if(ev==='done'&&data.meta?.order)renderOrder(data.meta.order)}}
+  speak(reply);refresh();
+ }catch(e){out.textContent='Something went wrong: '+e.message}}
+$('#send').onclick=()=>send();$('#msg').onkeydown=e=>{if(e.key==='Enter')send()};
+// voice in (Web Speech API) + optional voice out
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('#mic').onclick=()=>{if(!SR){bubble('Voice input is not supported in this browser — try Chrome.');return}
+ const r=new SR();r.lang='en-IN';r.onresult=e=>send(e.results[0][0].transcript);r.start();bubble('🎤 Listening…')};
+let voiceOut=false;function speak(t){if(voiceOut&&window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(t.replace(/[•⚠️✅🧞]/g,'')))}
+// time-of-day suggestion chips + Hinglish starter
+const h=new Date().getHours(),tod=h<11?'Masala dosa under ₹250':h<16?'Light jain lunch':h<19?'Chaat under ₹200':'Something spicy under ₹300';
+$('#chips').innerHTML=[tod,'Kuch spicy chahiye, ₹300 ke andar','Chicken biryani for two','A dessert under ₹150','Make it two','Track my order']
+ .map(c=>'<span class="chip">'+c+'</span>').join('')+'<span class="chip" id="voiceChip">🔊 Voice replies: off</span>';
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.id==='voiceChip'){voiceOut=!voiceOut;c.textContent='🔊 Voice replies: '+(voiceOut?'on':'off')}else send(c.textContent)});
+async function afterAuth(data){token=data.token;localStorage.setItem('twg_token',token);showProfile(data.profile);refresh()}
+function showProfile(p){$('#who').textContent=p.name+' · '+p.city+' · '+p.diet+(p.allergens.length?' · no '+p.allergens.join(', '):'');
+ $('#loginForm').style.display='none';$('#profileForm').style.display='block';
+ $('#city').value=p.city;$('#diet').value=p.diet;$('#allergens').value=p.allergens.join(', ');$('#budget').value=p.budget||'';$('#address').value=p.address||''}
+$('#loginForm').onsubmit=async e=>{e.preventDefault();const r=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email:$('#email').value,password:$('#password').value})});
+ const d=await r.json();r.ok?afterAuth(d):bubble(d.error.message)};
+$('#signup').onclick=async()=>{const r=await api('/api/auth/signup',{method:'POST',body:JSON.stringify({email:$('#email').value,password:$('#password').value,name:'Genie user',city:'Bengaluru',diet:'veg',allergens:[],budget:500})});
+ const d=await r.json();r.ok?afterAuth(d):bubble(d.error.message)};
+$('#profileForm').onsubmit=async e=>{e.preventDefault();const r=await api('/api/profile',{method:'PUT',body:JSON.stringify({city:$('#city').value,diet:$('#diet').value,allergens:$('#allergens').value.split(',').map(s=>s.trim()).filter(Boolean),budget:+$('#budget').value||null,address:$('#address').value})});
+ const d=await r.json();if(r.ok){showProfile(d.profile);bubble('Profile saved. Guardrails now use: '+d.profile.diet+', allergens '+(d.profile.allergens.join(', ')||'none')+'.')}};
+$('#logout').onclick=()=>{token='';localStorage.removeItem('twg_token');location.reload()};
+bubble('Namaste! I\'m Genie 🧞 Log in (demo is prefilled) and tell me what you\'re craving — dish, cuisine, budget, spice. I\'ll preview the cart and only order after your yes.');
+if(token)api('/api/profile').then(r=>r.ok&&r.json()).then(d=>d&&showProfile(d.profile)).then(refresh);
+setInterval(()=>{if(token)refresh()},15000);
+</script></body></html>
