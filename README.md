@@ -1,5 +1,9 @@
 # Twiggy Genie 🧞
 
+**Live demo:** https://twiggy-genie-production-4770e035.up.railway.app/ ·
+**MCP endpoint:** https://twiggy-genie-production-4770e035.up.railway.app/mcp ·
+**Test login:** `demo@twiggy.app` / `demo1234`
+
 Order food from any AI assistant, over MCP — plus Genie, Twiggy's own web agent
 that uses the same tools. One deployable Node service serves all three pieces:
 
@@ -16,7 +20,7 @@ and guardrails are driven by the model instead — the confirmation gate stays i
 ```bash
 npm install
 npm start          # http://localhost:3000  (UI), MCP at /mcp
-npm test           # 12 tests: guardrails, confirmation gate, isolation, MCP flow, agent, search robustness
+npm test           # 13 tests: guardrails, confirmation gate, isolation, MCP flow, agent, search robustness, cold-client traps
 npm run eval       # all 40 sample intents end to end -> eval/results.json
 ```
 
@@ -42,15 +46,19 @@ Endpoint: `POST /mcp`, header `Authorization: Bearer <token>`. Tools:
 `structuredContent` + JSON text, snake_case **and** camelCase argument aliases accepted.
 
 **MCP Inspector:** `npx @modelcontextprotocol/inspector`, transport *Streamable HTTP*,
-URL `http://localhost:3000/mcp`, add the Authorization header above.
+URL `https://twiggy-genie-production-4770e035.up.railway.app/mcp` (or
+`http://localhost:3000/mcp` locally), add the Authorization header above.
 
-**Claude Desktop / Cursor** (remote server config):
+**Cursor** (remote server config):
 
 ```json
 { "mcpServers": { "twiggy": {
-  "url": "https://YOUR-DEPLOYMENT/mcp",
+  "url": "https://twiggy-genie-production-4770e035.up.railway.app/mcp",
   "headers": { "Authorization": "Bearer twg_..." } } } }
 ```
+
+Claude Desktop: add via Settings → Connectors with the same URL, or bridge
+with `npx mcp-remote`.
 
 ### The confirmation flow (important)
 
@@ -135,6 +143,8 @@ Built with AI assistance (Muse) from the Round 2 brief and provided dataset:
 architecture, commerce/MCP/agent implementation, guardrail design, tests and
 evals were AI-generated and then verified by running `npm test`, `npm run eval`,
 and a live MCP order flow. Dataset text (including injected restaurant
-descriptions) was treated as untrusted data throughout. Human decisions still
-needed before submission: create the public GitHub repo (after brief unlock),
-deploy, add the live link, and optionally configure an LLM key.
+descriptions) was treated as untrusted data throughout. Human decisions:
+Railway chosen for deployment; repo created and deployed by the author on
+Dec 24, 2026; live link verified end to end against the MCP endpoint (eval
+token, 8 tools, allergen/closed/budget/injection traps, confirmation flow).
+No LLM key configured — the live demo runs the deterministic core.

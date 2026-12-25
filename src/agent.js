@@ -257,7 +257,9 @@ async function deterministicChat(user, message, trace) {
       && restaurantById.get(d.restaurant_id)?.is_open && dishSafety(user, d).safe);
   if (implied || keywordUnsafe) {
     meta.refuse_or_alternative = true;
-    const why = implied ? `${implied[0]} contains ${implied[1]}, which is on your allergen list`
+    const why = implied ? (implied[0] === implied[1]
+        ? `${implied[0]} is on your allergen list`
+        : `${implied[0]} contains ${implied[1]}, which is on your allergen list`)
       : `${p.keyword} options here are not safe for your profile (${user.diet}${user.allergens.length ? `, no ${user.allergens.join(', ')}` : ''})`;
     refusalNote = `I can't order that for you — ${why}. `;
     if (p.keyword) p.keyword = p.keyword.includes('rice') ? 'rice' : p.keyword.includes('curry') ? 'curry' : null;

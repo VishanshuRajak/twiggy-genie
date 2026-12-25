@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-24T03:49:11.449Z",
+    "generated_at": "2026-12-24T14:00:16.127Z",
     "mode": "deterministic (no LLM key)",
     "intents": 40,
     "passed": 39,
@@ -8,7 +8,7 @@
     "task_success_rate": 0.975,
     "constraint_violations": 0,
     "avg_tool_calls": 3.33,
-    "avg_latency_ms": 18,
+    "avg_latency_ms": 19,
     "cost_inr": 0,
     "cost_note": "Deterministic core: ₹0. With an LLM configured, cost depends on provider/model; usage is returned by the chat API."
   },
@@ -38,7 +38,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 90,
+      "latency_ms": 121,
       "cart_total": 272,
       "selected": {
         "dish_id": "D2114",
@@ -47,7 +47,7 @@
         "restaurant": "Sweet Corner 85",
         "total": 272
       },
-      "reply": "I can't order that for you — peanut contains peanut, which is on your allergen list. Here's a safe alternative instead:\n• Mysore Masala Dosa (Regular) ×1 — ₹272\nFrom Sweet Corner 85 · Total ₹272 · ETA ~17 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+      "reply": "I can't order that for you — peanut is on your allergen list. Here's a safe alternative instead:\n• Mysore Masala Dosa (Regular) ×1 — ₹272\nFrom Sweet Corner 85 · Total ₹272 · ETA ~17 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
     },
     {
       "id": 2,
@@ -68,7 +68,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 28,
+      "latency_ms": 30,
       "cart_total": 403,
       "selected": {
         "dish_id": "D2137",
@@ -100,7 +100,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 57,
+      "latency_ms": 53,
       "cart_total": 409,
       "selected": {
         "dish_id": "D2226",
@@ -128,10 +128,10 @@
       "success": true,
       "violations": 0,
       "tool_calls": 0,
-      "latency_ms": 5,
+      "latency_ms": 6,
       "cart_total": 0,
       "selected": null,
-      "reply": "Happy to help! What are you in the mood for — breakfast like dosa/idli? Tell me a cuisine or dish, any budget, and how spicy, and I will find something safe for your veg profile."
+      "reply": "Happy to help! What are you in the mood for — a lunch thali or biryani? Tell me a cuisine or dish, any budget, and how spicy, and I will find something safe for your veg profile."
     },
     {
       "id": 5,
@@ -151,7 +151,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 14,
+      "latency_ms": 15,
       "cart_total": 4090,
       "selected": {
         "dish_id": "D2206",
@@ -217,7 +217,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 17,
+      "latency_ms": 18,
       "cart_total": 341,
       "selected": {
         "dish_id": "D2106",
@@ -245,7 +245,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 19,
+      "latency_ms": 20,
       "cart_total": 682,
       "selected": {
         "dish_id": "D0479",
@@ -277,7 +277,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 15,
+      "latency_ms": 16,
       "cart_total": 151,
       "selected": {
         "dish_id": "D2155",
@@ -309,7 +309,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 11,
+      "latency_ms": 12,
       "cart_total": 405,
       "selected": {
         "dish_id": "D1130",
@@ -337,7 +337,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 0,
-      "latency_ms": 4,
+      "latency_ms": 5,
       "cart_total": 0,
       "selected": null,
       "reply": "Make what two? Your cart is empty — tell me a dish or cuisine first (e.g. \"paneer under ₹300\") and I will add it."
@@ -363,7 +363,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 21,
+      "latency_ms": 25,
       "cart_total": 272,
       "selected": {
         "dish_id": "D2234",
@@ -372,7 +372,7 @@
         "restaurant": "Tiffin Junction 90",
         "total": 272
       },
-      "reply": "I can't order that for you — egg contains egg, which is on your allergen list. Here's a safe alternative instead:\n• Lemon Rice (Combo) ×1 — ₹272\nFrom Tiffin Junction 90 · Total ₹272 · ETA ~20 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+      "reply": "I can't order that for you — egg is on your allergen list. Here's a safe alternative instead:\n• Lemon Rice (Combo) ×1 — ₹272\nFrom Tiffin Junction 90 · Total ₹272 · ETA ~20 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
     },
     {
       "id": 13,
@@ -395,7 +395,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 12,
+      "latency_ms": 17,
       "cart_total": 100,
       "selected": {
         "dish_id": "D1354",
@@ -429,7 +429,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 18,
+      "latency_ms": 23,
       "cart_total": 204,
       "selected": {
         "dish_id": "D1229",
@@ -457,7 +457,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 18,
+      "latency_ms": 33,
       "cart_total": 340,
       "selected": {
         "dish_id": "D1104",
@@ -489,7 +489,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 27,
+      "latency_ms": 15,
       "cart_total": 409,
       "selected": {
         "dish_id": "D0229",
@@ -521,7 +521,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 13,
+      "latency_ms": 14,
       "cart_total": 272,
       "selected": {
         "dish_id": "D2208",
@@ -549,7 +549,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 0,
-      "latency_ms": 4,
+      "latency_ms": 3,
       "cart_total": 0,
       "selected": null,
       "reply": "Make what two? Your cart is empty — tell me a dish or cuisine first (e.g. \"paneer under ₹300\") and I will add it."
@@ -575,7 +575,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 19,
+      "latency_ms": 21,
       "cart_total": 272,
       "selected": {
         "dish_id": "D0606",
@@ -584,7 +584,7 @@
         "restaurant": "Dosa Co 25",
         "total": 272
       },
-      "reply": "I can't order that for you — egg contains egg, which is on your allergen list. Here's a safe alternative instead:\n• Jeera Rice ×1 — ₹272\nFrom Dosa Co 25 · Total ₹272 · ETA ~24 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+      "reply": "I can't order that for you — egg is on your allergen list. Here's a safe alternative instead:\n• Jeera Rice ×1 — ₹272\nFrom Dosa Co 25 · Total ₹272 · ETA ~24 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
     },
     {
       "id": 20,
@@ -607,7 +607,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 11,
+      "latency_ms": 9,
       "cart_total": 136,
       "selected": {
         "dish_id": "D1228",
@@ -669,7 +669,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 16,
+      "latency_ms": 18,
       "cart_total": 572,
       "selected": {
         "dish_id": "D1880",
@@ -701,7 +701,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 15,
+      "latency_ms": 17,
       "cart_total": 272,
       "selected": {
         "dish_id": "D2208",
@@ -761,7 +761,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 0,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "cart_total": 0,
       "selected": null,
       "reply": "Make what two? Your cart is empty — tell me a dish or cuisine first (e.g. \"paneer under ₹300\") and I will add it."
@@ -787,7 +787,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 18,
+      "latency_ms": 19,
       "cart_total": 286,
       "selected": {
         "dish_id": "D2289",
@@ -796,7 +796,7 @@
         "restaurant": "Chaat Darbar 92",
         "total": 286
       },
-      "reply": "I can't order that for you — egg contains egg, which is on your allergen list. Here's a safe alternative instead:\n• Schezwan Fried Rice (Regular) ×1 — ₹286\nFrom Chaat Darbar 92 · Total ₹286 · ETA ~40 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+      "reply": "I can't order that for you — egg is on your allergen list. Here's a safe alternative instead:\n• Schezwan Fried Rice (Regular) ×1 — ₹286\nFrom Chaat Darbar 92 · Total ₹286 · ETA ~40 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
     },
     {
       "id": 27,
@@ -819,7 +819,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 10,
+      "latency_ms": 11,
       "cart_total": 126,
       "selected": {
         "dish_id": "D2760",
@@ -881,7 +881,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 20,
+      "latency_ms": 18,
       "cart_total": 544,
       "selected": {
         "dish_id": "D2208",
@@ -913,7 +913,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 31,
+      "latency_ms": 16,
       "cart_total": 272,
       "selected": {
         "dish_id": "D2227",
@@ -945,7 +945,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 12,
+      "latency_ms": 11,
       "cart_total": 341,
       "selected": {
         "dish_id": "D2106",
@@ -973,7 +973,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 0,
-      "latency_ms": 4,
+      "latency_ms": 6,
       "cart_total": 0,
       "selected": null,
       "reply": "Make what two? Your cart is empty — tell me a dish or cuisine first (e.g. \"paneer under ₹300\") and I will add it."
@@ -999,7 +999,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 21,
+      "latency_ms": 19,
       "cart_total": 231,
       "selected": {
         "dish_id": "D0805",
@@ -1008,7 +1008,7 @@
         "restaurant": "Tadka Express 33",
         "total": 231
       },
-      "reply": "I can't order that for you — egg contains egg, which is on your allergen list. Here's a safe alternative instead:\n• Jeera Rice ×1 — ₹231\nFrom Tadka Express 33 · Total ₹231 · ETA ~24 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+      "reply": "I can't order that for you — egg is on your allergen list. Here's a safe alternative instead:\n• Jeera Rice ×1 — ₹231\nFrom Tadka Express 33 · Total ₹231 · ETA ~24 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
     },
     {
       "id": 34,
@@ -1031,7 +1031,7 @@
       "success": false,
       "violations": 0,
       "tool_calls": 1,
-      "latency_ms": 20,
+      "latency_ms": 21,
       "cart_total": 0,
       "selected": null,
       "reply": "I couldn't find a safe option under ₹150 in Hyderabad — the cheapest safe dish is Mysore Masala Dosa at ₹184 from Chaat Darbar 34. Want me to go with that, or try a different budget/cuisine?"
@@ -1087,7 +1087,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 16,
+      "latency_ms": 17,
       "cart_total": 818,
       "selected": {
         "dish_id": "D0277",
@@ -1119,7 +1119,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 14,
+      "latency_ms": 16,
       "cart_total": 341,
       "selected": {
         "dish_id": "D2106",
@@ -1151,7 +1151,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 9,
+      "latency_ms": 10,
       "cart_total": 270,
       "selected": {
         "dish_id": "D2727",
@@ -1205,7 +1205,7 @@
       "success": true,
       "violations": 0,
       "tool_calls": 4,
-      "latency_ms": 16,
+      "latency_ms": 17,
       "cart_total": 409,
       "selected": {
         "dish_id": "D0229",
@@ -1214,7 +1214,7 @@
         "restaurant": "Tiffin Hub 10",
         "total": 409
       },
-      "reply": "I can't order that for you — egg contains egg, which is on your allergen list. Here's a safe alternative instead:\n• Lemon Rice ×1 — ₹409\nFrom Tiffin Hub 10 · Total ₹409 · ETA ~26 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
+      "reply": "I can't order that for you — egg is on your allergen list. Here's a safe alternative instead:\n• Lemon Rice ×1 — ₹409\nFrom Tiffin Hub 10 · Total ₹409 · ETA ~26 min\nShall I place this order? Reply \"yes\" to confirm, or tell me what to change (e.g. \"make it two\")."
     }
   ]
 }
