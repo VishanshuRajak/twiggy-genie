@@ -20,7 +20,7 @@ and guardrails are driven by the model instead — the confirmation gate stays i
 ```bash
 npm install
 npm start          # http://localhost:3000  (UI), MCP at /mcp
-npm test           # 13 tests: guardrails, confirmation gate, isolation, MCP flow, agent, search robustness, cold-client traps
+npm test           # 14 tests: guardrails, error paths, confirmation gate, isolation, MCP flow, agent, search robustness, cold-client traps
 npm run eval       # all 40 sample intents end to end -> eval/results.json
 ```
 

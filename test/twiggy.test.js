@@ -288,3 +288,18 @@ test('v4 cold-client: form token, profile aliases, nut/dairy-free, text/plain MC
   assert.equal(amb.body.error.code, 'DISH_AMBIGUOUS');
   assert.match(amb.body.error.message, /D\d{4}/);
 });
+
+test('error paths: empty cart, unknown dish/restaurant/order fail cleanly', async () => {
+  const token = await evalToken({ diet: 'nonveg', allergens: [], city: 'Bengaluru' });
+  let r = await post(token, '/api/orders/preview');
+  assert.equal(r.body.error.code, 'CART_EMPTY');
+  r = await post(token, '/api/cart/items', { dish_id: 'D9999' });
+  assert.equal(r.status, 404); assert.equal(r.body.error.code, 'DISH_NOT_FOUND');
+  r = await call(token, '/api/restaurants/R999/menu');
+  assert.equal(r.status, 404); assert.equal(r.body.error.code, 'RESTAURANT_NOT_FOUND');
+  r = await call(token, '/api/orders/ORD-NOPE');
+  assert.equal(r.status, 404); assert.equal(r.body.error.code, 'ORDER_NOT_FOUND');
+  // failed calls leave no partial state behind
+  const cart = await call(token, '/api/cart');
+  assert.equal(cart.body.items.length, 0);
+});
